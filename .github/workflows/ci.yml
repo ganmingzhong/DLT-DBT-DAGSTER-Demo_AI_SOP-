@@ -68,6 +68,7 @@ jobs:
 
       - name: Validate Dagster definitions
         env:
+          DAGSTER_HOME: /tmp/dagster_home_ci
           POSTGRES_HOST: localhost
           POSTGRES_PORT: "5432"
           POSTGRES_USER: ci_user
@@ -78,4 +79,6 @@ jobs:
           SILVER_SCHEMA: silver
           GOLD_SCHEMA: gold
           INCOMING_DATA_DIR: /tmp/incoming
-        run: dagster definitions validate -f orchestration/definitions.py
+        run: |
+          mkdir -p /tmp/dagster_home_ci
+          dagster definitions validate -f orchestration/definitions.py
