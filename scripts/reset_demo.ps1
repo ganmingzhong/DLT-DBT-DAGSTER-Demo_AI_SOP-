@@ -38,4 +38,4 @@ Write-Host ">>> 5. Starting fresh stack (Postgres + Dagster + dbt-docs)..." -For
 docker compose up -d
 
 Write-Host ">>> Done! Stack is reset to the 3 baseline tables (categories, products, orders)." -ForegroundColor Green
-Write-Host "    Dagster UI: http://localhost:3000 | dbt Docs: http://localhost:8080"
+Write-Host "    Dagster UI: http://localhost:3001 | dbt Docs: http://localhost:8081"

@@ -27,7 +27,7 @@ A containerized, AI-ready Modern Data Stack following the **Medallion Architectu
 | :--- | :--- |
 | `AGENTS.md` & `.cursorrules` | Team-wide AI coding standards (naming, top-of-file headers, tests) |
 | `prompts/` | Copy-paste prompt templates for adding Excel/CSV sources, APIs, dbt models, or Python assets |
-| `scripts/validate_standards.py` | Runs `ruff`, `dbt parse`, and `dagster definitions validate` |
+| `scripts/validate_standards.py` | Runs `ruff`, `sqlfluff`, `dbt parse`, and `dagster definitions validate` |
 | `scripts/reset_demo.ps1` | Resets PostgreSQL & Dagster containers for live demos |
 
 ---
@@ -40,14 +40,14 @@ A containerized, AI-ready Modern Data Stack following the **Medallion Architectu
    docker compose up -d --build
    ```
 3. Open the UIs in your browser:
-   - **Dagster UI (Full End-to-End Lineage & Orchestration)**: `http://localhost:3000`
-   - **dbt Docs (Standalone dbt Lineage & Data Dictionary)**: `http://localhost:8080`
+   - **Dagster UI (Full End-to-End Lineage & Orchestration)**: `http://localhost:3001`
+   - **dbt Docs (Standalone dbt Lineage & Data Dictionary)**: `http://localhost:8081`
 
 ## Making Changes Live
-- **YAML config (`ingestion/configs/*.yml`) or SQL model (`transformation/models/**/*.sql`)**: Save the file and click **"Reload Definitions"** in Dagster UI (`http://localhost:3000`).
-- **dbt Docs (`http://localhost:8080`) — Do I need to run a command every time?**
+- **YAML config (`ingestion/configs/*.yml`) or SQL model (`transformation/models/**/*.sql`)**: Save the file and click **"Reload Definitions"** in Dagster UI (`http://localhost:3001`).
+- **dbt Docs (`http://localhost:8081`) — Do I need to run a command every time?**
   - **Initial startup (`docker compose up -d`)**: **No** — the `dbt-docs` container runs `dbt docs generate` and `dbt docs serve` automatically on startup.
-  - **After adding/editing dbt `.sql` models, `schema.yml`, or running your first materialization**: Run **one** of the following only when you want `http://localhost:8080` to refresh with new models or updated PostgreSQL column stats:
+  - **After adding/editing dbt `.sql` models, `schema.yml`, or running your first materialization**: Run **one** of the following only when you want `http://localhost:8081` to refresh with new models or updated PostgreSQL column stats:
     ```powershell
     docker compose restart dbt-docs
     ```
