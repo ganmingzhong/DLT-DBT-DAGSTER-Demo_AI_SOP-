@@ -1,0 +1,20 @@
+Running with dbt=1.12.7
+Registered adapter: postgres=1.11.0
+Found 8 models, 27 data tests, 4 sources, 480 macros
+
+Concurrency: 4 threads (target='dev')
+
+1 of 4 START sql table model gold.dim_customers ................................ [RUN]
+1 of 4 OK created sql table model gold.dim_customers ........................... [[32mSELECT 85[0m in 0.46s]
+2 of 4 START test not_null_dim_customers_customer_id ........................... [RUN]
+3 of 4 START test relationships_fct_sales_customer_id__customer_id__ref_dim_customers_  [RUN]
+4 of 4 START test unique_dim_customers_customer_id ............................. [RUN]
+4 of 4 PASS unique_dim_customers_customer_id ................................... [[32mPASS[0m in 0.42s]
+2 of 4 PASS not_null_dim_customers_customer_id ................................. [[32mPASS[0m in 0.49s]
+3 of 4 PASS relationships_fct_sales_customer_id__customer_id__ref_dim_customers_  [[32mPASS[0m in 0.50s]
+
+Finished running 1 table model, 3 data tests in 0 hours 0 minutes and 1.50 seconds (1.50s).
+
+[32mCompleted successfully[0m
+
+Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=4

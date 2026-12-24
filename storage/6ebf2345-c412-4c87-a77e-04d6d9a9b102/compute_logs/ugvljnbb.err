@@ -1,0 +1,9 @@
+2026-11-26 17:23:20 +0800 - dagster - DEBUG - full_medallion_job - 6ebf2345-c412-4c87-a77e-04d6d9a9b102 - 250465 - LOGS_CAPTURED - Capturing logs for process (pid: 250465).
+2026-11-26 17:23:20 +0800 - dagster - DEBUG - full_medallion_job - 6ebf2345-c412-4c87-a77e-04d6d9a9b102 - 250465 - bronze__bronze_products - STEP_START - Started execution of step "bronze__bronze_products".
+2026-11-26 17:23:21 +0800 - dagster - INFO - full_medallion_job - 6ebf2345-c412-4c87-a77e-04d6d9a9b102 - bronze__bronze_products - dlt load completed for bronze.bronze_products: Pipeline pipeline_bronze_products load step finished in 0.12 seconds
+1 load package(s) were loaded to destination postgres and into dataset bronze
+The postgres destination used postgresql://postgres:***@postgres:5432/warehouse location to store data
+Load package 1795685000.6948824 is LOADED and contains no failed jobs
+2026-11-26 17:23:21 +0800 - dagster - DEBUG - full_medallion_job - 6ebf2345-c412-4c87-a77e-04d6d9a9b102 - 250465 - bronze__bronze_products - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-11-26 17:23:21 +0800 - dagster - DEBUG - full_medallion_job - 6ebf2345-c412-4c87-a77e-04d6d9a9b102 - 250465 - bronze__bronze_products - ASSET_MATERIALIZATION - Materialized value bronze bronze_products.
+2026-11-26 17:23:21 +0800 - dagster - DEBUG - full_medallion_job - 6ebf2345-c412-4c87-a77e-04d6d9a9b102 - 250465 - bronze__bronze_products - STEP_SUCCESS - Finished execution of step "bronze__bronze_products" in 825ms.

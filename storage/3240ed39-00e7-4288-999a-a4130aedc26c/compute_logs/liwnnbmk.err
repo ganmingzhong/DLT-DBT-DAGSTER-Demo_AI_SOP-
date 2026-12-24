@@ -1,0 +1,110 @@
+2026-11-26 14:45:56 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - LOGS_CAPTURED - Capturing logs for process (pid: 6429).
+2026-11-26 14:45:56 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_START - Started execution of step "silver_gold_transformation_asset".
+2026-11-26 14:45:56 +0800 - dagster - INFO - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - silver_gold_transformation_asset - A dbt subsetted execution is not being performed. Using the default dbt selection arguments `['--select', 'fqn:*']`.
+2026-11-26 14:46:01 +0800 - dagster - INFO - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - silver_gold_transformation_asset - Copying `/opt/dagster/app/transformation/target/partial_parse.msgpack` to `/opt/dagster/app/transformation/target/silver_gold_transformation_asset-3240ed3-c616b1d/partial_parse.msgpack` to take advantage of partial parsing.
+2026-11-26 14:46:01 +0800 - dagster - INFO - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - silver_gold_transformation_asset - Running dbt command: `dbt build --select fqn:*`.
+2026-11-26 14:46:05 +0800 - dagster - WARNING - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - silver_gold_transformation_asset - Logging an `AssetObservation` instead of an `AssetCheckResult` for dbt test `source_assert_matches_regex_bronze_bronze_products_product_id___0_9_`.
+
+This test was not included in Dagster's asset check selection, and was likely executed due to dbt indirect selection.
+Logging an `AssetObservation` instead of an `AssetCheckResult` for dbt test `source_assert_matches_regex_bronze_bronze_orders_order_date___0_9_4_0_9_2_0_9_2_`.
+
+This test was not included in Dagster's asset check selection, and was likely executed due to dbt indirect selection.
+Logging an `AssetObservation` instead of an `AssetCheckResult` for dbt test `source_assert_matches_regex_bronze_bronze_categories_cat_id___0_9_`.
+
+This test was not included in Dagster's asset check selection, and was likely executed due to dbt indirect selection.
+Logging an `AssetObservation` instead of an `AssetCheckResult` for dbt test `source_assert_matches_regex_bronze_bronze_orders_order_id___0_9_`.
+
+This test was not included in Dagster's asset check selection, and was likely executed due to dbt indirect selection.
+2026-11-26 14:46:05 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_OBSERVATION - DagsterEventType.ASSET_OBSERVATION for step silver_gold_transformation_asset
+2026-11-26 14:46:05 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_OBSERVATION - DagsterEventType.ASSET_OBSERVATION for step silver_gold_transformation_asset
+2026-11-26 14:46:05 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_OBSERVATION - DagsterEventType.ASSET_OBSERVATION for step silver_gold_transformation_asset
+2026-11-26 14:46:05 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_OBSERVATION - DagsterEventType.ASSET_OBSERVATION for step silver_gold_transformation_asset
+2026-11-26 14:46:06 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - silver_gold_transformation_asset - Fetching row count for model.retail_medallion.slv_categories
+2026-11-26 14:46:06 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "silver__slv_categories" of type "Nothing". (Type check passed).
+2026-11-26 14:46:06 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_MATERIALIZATION - Materialized value silver slv_categories.
+2026-11-26 14:46:06 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "silver__slv_categories_not_null_slv_categories_category_id" of type "Any". (Type check passed).
+2026-11-26 14:46:06 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_CHECK_EVALUATION - Asset check 'not_null_slv_categories_category_id' on 'silver/slv_categories' passed.
+2026-11-26 14:46:06 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "silver__slv_categories_not_null_slv_categories_category_name" of type "Any". (Type check passed).
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_CHECK_EVALUATION - Asset check 'not_null_slv_categories_category_name' on 'silver/slv_categories' passed.
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "silver__slv_categories_unique_slv_categories_category_id" of type "Any". (Type check passed).
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_CHECK_EVALUATION - Asset check 'unique_slv_categories_category_id' on 'silver/slv_categories' passed.
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - silver_gold_transformation_asset - Fetching row count for model.retail_medallion.slv_products
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "silver__slv_products" of type "Nothing". (Type check passed).
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_MATERIALIZATION - Materialized value silver slv_products.
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "silver__slv_products_not_null_slv_products_product_id" of type "Any". (Type check passed).
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_CHECK_EVALUATION - Asset check 'not_null_slv_products_product_id' on 'silver/slv_products' passed.
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "silver__slv_products_not_null_slv_products_category_id" of type "Any". (Type check passed).
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_CHECK_EVALUATION - Asset check 'not_null_slv_products_category_id' on 'silver/slv_products' passed.
+2026-11-26 14:46:07 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "silver__slv_products_relationships_slv_products_category_id__category_id__ref_slv_categories_" of type "Any". (Type check passed).
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_CHECK_EVALUATION - Asset check 'relationships_slv_products_category_id__category_id__ref_slv_categories_' on 'silver/slv_products' passed.
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "silver__slv_products_unique_slv_products_product_id" of type "Any". (Type check passed).
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_CHECK_EVALUATION - Asset check 'unique_slv_products_product_id' on 'silver/slv_products' passed.
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - silver_gold_transformation_asset - Fetching row count for model.retail_medallion.dim_products
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "gold__dim_products" of type "Nothing". (Type check passed).
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_MATERIALIZATION - Materialized value gold dim_products.
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "gold__dim_products_unique_dim_products_product_id" of type "Any". (Type check passed).
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_CHECK_EVALUATION - Asset check 'unique_dim_products_product_id' on 'gold/dim_products' passed.
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_OUTPUT - Yielded output "gold__dim_products_not_null_dim_products_product_id" of type "Any". (Type check passed).
+2026-11-26 14:46:08 +0800 - dagster - DEBUG - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - ASSET_CHECK_EVALUATION - Asset check 'not_null_dim_products_product_id' on 'gold/dim_products' passed.
+2026-11-26 14:46:09 +0800 - dagster - INFO - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - silver_gold_transformation_asset - Finished dbt command: `dbt build --select fqn:*`.
+2026-11-26 14:46:09 +0800 - dagster - ERROR - full_medallion_job - 3240ed39-00e7-4288-999a-a4130aedc26c - 6429 - silver_gold_transformation_asset - STEP_FAILURE - Execution of step "silver_gold_transformation_asset" failed.
+
+dagster_dbt.errors.DagsterDbtCliRuntimeError: The dbt CLI process with command
+
+`dbt build --select fqn:*`
+
+failed with exit code `1`. Check the stdout in the Dagster compute logs for the full information about the error, or view the dbt debug log: /opt/dagster/app/transformation/target/silver_gold_transformation_asset-3240ed3-c616b1d/dbt.log.
+
+Errors parsed from dbt logs:
+
+6 of 32 ERROR creating sql table model silver.slv_orders ....................... [[31mERROR[0m in 0.29s]
+
+[[31mERROR[0m]: in model slv_orders (models/silver/slv_orders.sql)
+
+  Database Error in model slv_orders (models/silver/slv_orders.sql)
+  function pg_catalog.btrim(timestamp with time zone) does not exist
+  LINE 34:         NULLIF(NULLIF(TRIM(order_date), '-'), '')::DATE AS o...
+                                 ^
+  HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+  compiled code at target/silver_gold_transformation_asset-3240ed3-c616b1d/run/retail_medallion/models/silver/slv_orders.sql
+
+Stack Trace:
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/execute_plan.py", line 243, in dagster_event_sequence_for_step
+    yield from check.generator(step_events)
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/execute_step.py", line 505, in core_dagster_event_sequence_for_step
+    for user_event in _step_output_error_checked_user_event_sequence(
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/execute_step.py", line 184, in _step_output_error_checked_user_event_sequence
+    for user_event in user_event_sequence:
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/execute_step.py", line 88, in _process_asset_results_to_events
+    for user_event in user_event_sequence:
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/compute.py", line 188, in execute_core_compute
+    for step_output in _yield_compute_results(step_context, inputs, compute_fn, compute_context):
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/compute.py", line 157, in _yield_compute_results
+    for event in iterate_with_context(
+  File "/usr/local/lib/python3.11/site-packages/dagster/_utils/__init__.py", line 394, in iterate_with_context
+    next_output = next(iterator)
+                  ^^^^^^^^^^^^^^
+  File "/opt/dagster/app/orchestration/assets/silver_gold_transformation.py", line 52, in silver_gold_transformation_asset
+    yield from dbt.cli(["build"], context=context).stream().fetch_row_counts()
+  File "/usr/local/lib/python3.11/site-packages/dagster_dbt/core/dbt_event_iterator.py", line 220, in __next__
+    return next(self._inner_iterator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dagster_dbt/core/dbt_event_iterator.py", line 327, in _threadpool_wrap_map_fn
+    yield from imap(
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/utils.py", line 223, in imap
+    raise exc
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/utils.py", line 198, in _apply_func_to_iterator_results
+    for arg in iterable:
+  File "/usr/local/lib/python3.11/site-packages/dagster_dbt/core/dbt_event_iterator.py", line 220, in __next__
+    return next(self._inner_iterator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dagster_dbt/core/dbt_cli_invocation.py", line 291, in _stream_asset_events
+    for event in self.stream_raw_events():
+  File "/usr/local/lib/python3.11/site-packages/dagster_dbt/core/dbt_cli_invocation.py", line 384, in stream_raw_events
+    self._raise_on_error()
+  File "/usr/local/lib/python3.11/site-packages/dagster_dbt/core/dbt_cli_invocation.py", line 475, in _raise_on_error
+    raise error
+

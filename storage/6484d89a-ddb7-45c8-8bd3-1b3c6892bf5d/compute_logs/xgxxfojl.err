@@ -1,0 +1,81 @@
+2026-11-26 14:27:14 +0800 - dagster - DEBUG - full_medallion_job - 6484d89a-ddb7-45c8-8bd3-1b3c6892bf5d - 847 - LOGS_CAPTURED - Capturing logs for process (pid: 847).
+2026-11-26 14:27:14 +0800 - dagster - DEBUG - full_medallion_job - 6484d89a-ddb7-45c8-8bd3-1b3c6892bf5d - 847 - bronze__bronze_products - STEP_START - Started execution of step "bronze__bronze_products".
+2026-11-26 14:27:15 +0800 - dagster - ERROR - full_medallion_job - 6484d89a-ddb7-45c8-8bd3-1b3c6892bf5d - 847 - bronze__bronze_products - STEP_FAILURE - Execution of step "bronze__bronze_products" failed.
+
+dagster._core.errors.DagsterExecutionStepExecutionError: Error occurred while executing op "bronze__bronze_products"::
+
+dlt.pipeline.exceptions.PipelineStepFailed: Pipeline execution failed at `step=extract` when processing package with `load_id=1795674434.967525` with exception:
+
+<class 'dlt.extract.exceptions.ResourceExtractionError'>
+In processing pipe `bronze_products`: extraction of resource `bronze_products` in `generator` `_extract_rows` caused an exception: Source file not found: /data/incoming/More Data.xlsx. Ensure it exists in EXTERNAL_INCOMING_DIR (mounted at /data/incoming).
+
+Stack Trace:
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/utils.py", line 57, in op_execution_error_boundary
+    yield
+  File "/usr/local/lib/python3.11/site-packages/dagster/_utils/__init__.py", line 394, in iterate_with_context
+    next_output = next(iterator)
+                  ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/compute_generator.py", line 136, in _coerce_op_compute_fn_to_iterator
+    result = invoke_compute_fn(
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/compute_generator.py", line 116, in invoke_compute_fn
+    return fn(context, **args_to_pass) if context_arg_provided else fn(**args_to_pass)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/dagster/app/orchestration/assets/bronze_ingestion.py", line 69, in _bronze_file_asset
+    load_info = pipeline.run(source)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 237, in _wrap
+    step_info = f(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 285, in _wrap
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 817, in run
+    self.extract(
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 237, in _wrap
+    step_info = f(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 176, in _wrap
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 190, in _wrap
+    rv = f(self, *args, **kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 285, in _wrap
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 531, in extract
+    raise PipelineStepFailed(
+
+The above exception was caused by the following exception:
+dlt.extract.exceptions.ResourceExtractionError: In processing pipe `bronze_products`: extraction of resource `bronze_products` in `generator` `_extract_rows` caused an exception: Source file not found: /data/incoming/More Data.xlsx. Ensure it exists in EXTERNAL_INCOMING_DIR (mounted at /data/incoming).
+
+Stack Trace:
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 507, in extract
+    self._extract_source(
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 1674, in _extract_source
+    load_id = extract.extract(
+              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/extract/extract.py", line 695, in extract
+    self._extract_single_source(
+  File "/usr/local/lib/python3.11/site-packages/dlt/extract/extract.py", line 604, in _extract_single_source
+    for pipe_item in pipes:
+  File "/usr/local/lib/python3.11/site-packages/dlt/extract/pipe_iterator.py", line 158, in __next__
+    pipe_item = self._get_source_item()
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/extract/pipe_iterator.py", line 304, in _get_source_item
+    raise ResourceExtractionError(pipe.name, gen, str(ex), "generator") from ex
+
+The above exception was caused by the following exception:
+FileNotFoundError: Source file not found: /data/incoming/More Data.xlsx. Ensure it exists in EXTERNAL_INCOMING_DIR (mounted at /data/incoming).
+
+Stack Trace:
+  File "/usr/local/lib/python3.11/site-packages/dlt/extract/pipe_iterator.py", line 274, in _get_source_item
+    pipe_item = next(gen)
+                ^^^^^^^^^
+  File "/opt/dagster/app/ingestion/engines/file_loader.py", line 133, in _extract_rows
+    rows = read_raw_file(file_path=file_path, sheet_name=sheet_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/dagster/app/ingestion/engines/file_loader.py", line 85, in read_raw_file
+    raise FileNotFoundError(
+

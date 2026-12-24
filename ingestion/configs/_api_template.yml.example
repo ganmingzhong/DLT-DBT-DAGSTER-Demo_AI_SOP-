@@ -1,0 +1,39 @@
+# ==============================================================================
+# File: ingestion/configs/_api_template.yml.example
+# Purpose: Reusable template for configuring REST API tables ingested by
+#          `ingestion/engines/api_loader.py` into the PostgreSQL `brz` schema.
+# Layer:   Bronze Ingestion Configuration
+# How to Extend:
+#   1. Copy this file to `ingestion/configs/<domain>_api.yml` (remove `.example`).
+#   2. Replace `base_url`, `endpoint`, and `name` with your real API details.
+#   3. If the API requires a Bearer token, set the env var named in `auth_env_var`
+#      in your `.env` / Docker environment (never hardcode secrets here).
+#   4. Reload Definitions in the Dagster UI — assets appear automatically.
+# ==============================================================================
+
+# --- Domain & Shared API Connection Settings ---
+domain: example_api
+base_url: https://api.example.com/v1
+# auth_env_var: EXAMPLE_API_TOKEN   # Optional: env var holding Bearer token
+
+# --- Tables to Ingest into `brz` Schema ---
+tables:
+  # 1. Full refresh table (replaces table on every run)
+  - name: bronze_example_users
+    endpoint: /users
+    method: GET                     # Optional: GET (default) or POST
+    params:                         # Optional: query string parameters
+      limit: 100
+    headers:                        # Optional: extra static HTTP headers
+      Accept: application/json
+    data_path: data.items           # Optional: dot-path to JSON list (omit if root is a list)
+    write_disposition: replace      # replace | append | merge
+    timeout: 30                     # Optional: request timeout in seconds
+    description: Raw users fetched from the Example REST API
+
+  # 2. Upsert/merge table (requires primary_key)
+  # - name: bronze_example_orders
+  #   url: https://api.example.com/v2/orders   # Full URL overrides base_url + endpoint
+  #   write_disposition: merge
+  #   primary_key: order_id
+  #   description: Incremental orders merged by order_id

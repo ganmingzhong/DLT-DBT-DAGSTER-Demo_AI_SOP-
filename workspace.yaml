@@ -1,0 +1,10 @@
+# ==============================================================================
+# File: workspace.yaml
+# Purpose: Tells Dagster Webserver and Daemon where to load definitions from.
+# Layer:   Orchestration Infrastructure (Dagster)
+# ==============================================================================
+
+load_from:
+  - python_file:
+      relative_path: orchestration/definitions.py
+      working_directory: /opt/dagster/app

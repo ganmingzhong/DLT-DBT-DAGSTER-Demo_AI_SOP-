@@ -1,0 +1,14 @@
+Running with dbt=1.12.7
+Registered adapter: postgres=1.11.0
+Found 8 models, 27 data tests, 4 sources, 480 macros
+
+Concurrency: 4 threads (target='dev')
+
+1 of 1 START sql table model gold.dim_suppliers ................................ [RUN]
+1 of 1 OK created sql table model gold.dim_suppliers ........................... [[32mSELECT 29[0m in 1.37s]
+
+Finished running 1 table model in 0 hours 0 minutes and 2.57 seconds (2.57s).
+
+[32mCompleted successfully[0m
+
+Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1

@@ -1,0 +1,10 @@
+2026-11-27 10:03:59 +0800 - dagster - DEBUG - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - 212935 - LOGS_CAPTURED - Capturing logs for process (pid: 212935).
+2026-11-27 10:03:59 +0800 - dagster - DEBUG - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - 212935 - dbt_slv_suppliers - STEP_START - Started execution of step "dbt_slv_suppliers".
+2026-11-27 10:04:00 +0800 - dagster - INFO - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - dbt_slv_suppliers - A dbt subsetted execution is not being performed. Using the default dbt selection arguments `['--select', 'slv_suppliers']`.
+2026-11-27 10:04:07 +0800 - dagster - INFO - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - dbt_slv_suppliers - Copying `/opt/dagster/app/transformation/target/partial_parse.msgpack` to `/opt/dagster/app/transformation/target/dbt_slv_suppliers-9066306-0dd609e/partial_parse.msgpack` to take advantage of partial parsing.
+2026-11-27 10:04:07 +0800 - dagster - INFO - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - dbt_slv_suppliers - Running dbt command: `dbt build --select slv_suppliers`.
+2026-11-27 10:04:22 +0800 - dagster - DEBUG - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - dbt_slv_suppliers - Fetching row count for model.retail_medallion.slv_suppliers
+2026-11-27 10:04:22 +0800 - dagster - DEBUG - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - 212935 - dbt_slv_suppliers - STEP_OUTPUT - Yielded output "silver__slv_suppliers" of type "Nothing". (Type check passed).
+2026-11-27 10:04:22 +0800 - dagster - DEBUG - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - 212935 - dbt_slv_suppliers - ASSET_MATERIALIZATION - Materialized value silver slv_suppliers.
+2026-11-27 10:04:25 +0800 - dagster - INFO - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - dbt_slv_suppliers - Finished dbt command: `dbt build --select slv_suppliers`.
+2026-11-27 10:04:25 +0800 - dagster - DEBUG - full_medallion_job - 9066306e-3a40-4d33-8be3-a3e591769d23 - 212935 - dbt_slv_suppliers - STEP_SUCCESS - Finished execution of step "dbt_slv_suppliers" in 25.37s.

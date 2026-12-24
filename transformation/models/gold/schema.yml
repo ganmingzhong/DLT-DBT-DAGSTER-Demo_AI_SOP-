@@ -1,0 +1,46 @@
+# ==============================================================================
+# File: scripts/baseline/gold_schema.yml
+# Purpose: Clean pre-demo baseline snapshot of `transformation/models/gold/schema.yml`
+#          used by `scripts/reset_demo.ps1`.
+# ==============================================================================
+
+version: 2
+
+models:
+  - name: dim_products
+    description: Product dimension table.
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: Customer and geography dimension table.
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_sales
+    description: Order-line sales fact table.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: sales
+        tests:
+          - not_null

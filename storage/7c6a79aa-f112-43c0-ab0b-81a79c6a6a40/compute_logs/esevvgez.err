@@ -1,0 +1,9 @@
+2026-11-27 10:41:26 +0800 - dagster - DEBUG - __ASSET_JOB - 7c6a79aa-f112-43c0-ab0b-81a79c6a6a40 - 289801 - LOGS_CAPTURED - Capturing logs for process (pid: 289801).
+2026-11-27 10:41:26 +0800 - dagster - DEBUG - __ASSET_JOB - 7c6a79aa-f112-43c0-ab0b-81a79c6a6a40 - 289801 - bronze__bronze_orders - STEP_START - Started execution of step "bronze__bronze_orders".
+2026-11-27 10:41:27 +0800 - dagster - INFO - __ASSET_JOB - 7c6a79aa-f112-43c0-ab0b-81a79c6a6a40 - bronze__bronze_orders - dlt load completed for bronze.bronze_orders: Pipeline pipeline_bronze_orders load step finished in 0.07 seconds
+1 load package(s) were loaded to destination postgres and into dataset bronze
+The postgres destination used postgresql://postgres:***@postgres:5432/warehouse location to store data
+Load package 1795747287.2698286 is LOADED and contains no failed jobs
+2026-11-27 10:41:27 +0800 - dagster - DEBUG - __ASSET_JOB - 7c6a79aa-f112-43c0-ab0b-81a79c6a6a40 - 289801 - bronze__bronze_orders - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-11-27 10:41:27 +0800 - dagster - DEBUG - __ASSET_JOB - 7c6a79aa-f112-43c0-ab0b-81a79c6a6a40 - 289801 - bronze__bronze_orders - ASSET_MATERIALIZATION - Materialized value bronze bronze_orders.
+2026-11-27 10:41:27 +0800 - dagster - DEBUG - __ASSET_JOB - 7c6a79aa-f112-43c0-ab0b-81a79c6a6a40 - 289801 - bronze__bronze_orders - STEP_SUCCESS - Finished execution of step "bronze__bronze_orders" in 801ms.

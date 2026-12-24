@@ -1,0 +1,22 @@
+# ==============================================================================
+# File: dagster.yaml
+# Purpose: Configures Dagster to persist run history, event logs, and schedule
+#          state in PostgreSQL (`dagster_meta` database).
+# Layer:   Orchestration Infrastructure (Dagster)
+# ==============================================================================
+
+storage:
+  postgres:
+    postgres_db:
+      username:
+        env: POSTGRES_USER
+      password:
+        env: POSTGRES_PASSWORD
+      hostname:
+        env: POSTGRES_HOST
+      port: 5432
+      db_name:
+        env: POSTGRES_DAGSTER_DB
+
+telemetry:
+  enabled: false

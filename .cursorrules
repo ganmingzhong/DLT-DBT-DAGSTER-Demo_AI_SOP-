@@ -1,0 +1,5 @@
+Follow all rules in AGENTS.md strictly:
+- Medallion naming: brz.bronze_* (dlt), silver.slv_* (dbt), gold.dim_* / gold.fct_* (dbt).
+- Every .py, .sql, and .yml file MUST start with a header comment block (File, Purpose, Layer) and include section/CTE comments.
+- Every dbt model MUST have schema.yml tests (unique/not_null/relationships).
+- Do not edit orchestration/definitions.py for new Excel/CSV sources; add them to ingestion/configs/*.yml.

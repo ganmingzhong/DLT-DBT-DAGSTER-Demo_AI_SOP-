@@ -1,0 +1,5 @@
+2026-11-27 10:45:59 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 297746 - LOGS_CAPTURED - Capturing logs for process (pid: 297746).
+2026-11-27 10:45:59 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 297746 - bronze__bronze_orders_not_empty - STEP_START - Started execution of step "bronze__bronze_orders_not_empty".
+2026-11-27 10:45:59 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 297746 - bronze__bronze_orders_not_empty - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-11-27 10:45:59 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 297746 - bronze__bronze_orders_not_empty - ASSET_CHECK_EVALUATION - Asset check 'not_empty' on 'bronze/bronze_orders' passed.
+2026-11-27 10:45:59 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 297746 - bronze__bronze_orders_not_empty - STEP_SUCCESS - Finished execution of step "bronze__bronze_orders_not_empty" in 162ms.

@@ -1,0 +1,89 @@
+# ==============================================================================
+# File: docker-compose.yml
+# Purpose: One-command stack startup for PostgreSQL 16, Dagster Webserver UI,
+#          and Dagster Daemon (schedules & sensors).
+# Usage:   docker compose up -d --build
+# ==============================================================================
+
+services:
+  # --- PostgreSQL 16: Hosts both `warehouse` (brz/silver/gold) and `dagster_meta` ---
+  postgres:
+    image: postgres:16-alpine
+    container_name: sop_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_WAREHOUSE_DB:-warehouse}
+      TZ: ${TZ:-Asia/Kuala_Lumpur}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5434}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_WAREHOUSE_DB:-warehouse}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - etl_network
+
+  # --- Dagster Webserver: Visual Lineage UI on http://localhost:3001 ---
+  dagster-webserver:
+    build: .
+    container_name: sop_dagster_webserver
+    command: dagster-webserver -h 0.0.0.0 -p 3000 -w /opt/dagster/app/workspace.yaml
+    env_file:
+      - .env
+    ports:
+      - "${DAGSTER_PORT:-3001}:3000"
+    volumes:
+      - .:/opt/dagster/app
+      - ${EXTERNAL_INCOMING_DIR:-../Source}:/data/incoming:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - etl_network
+
+  # --- Dagster Daemon: Runs Schedules and Event-Driven File Sensors ---
+  dagster-daemon:
+    build: .
+    container_name: sop_dagster_daemon
+    command: dagster-daemon run -w /opt/dagster/app/workspace.yaml
+    env_file:
+      - .env
+    volumes:
+      - .:/opt/dagster/app
+      - ${EXTERNAL_INCOMING_DIR:-../External_Data/incoming}:/data/incoming:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - etl_network
+
+  # --- dbt Docs: Standalone dbt Lineage & Data Dictionary UI on http://localhost:8081 ---
+  dbt-docs:
+    build: .
+    container_name: sop_dbt_docs
+    command: >
+      sh -c "dbt docs generate --project-dir /opt/dagster/app/transformation --profiles-dir /opt/dagster/app/transformation &&
+             dbt docs serve --project-dir /opt/dagster/app/transformation --profiles-dir /opt/dagster/app/transformation --host 0.0.0.0 --port 8080 --no-browser"
+    env_file:
+      - .env
+    ports:
+      - "${DBT_DOCS_PORT:-8081}:8080"
+    volumes:
+      - .:/opt/dagster/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - etl_network
+
+volumes:
+  postgres_data:
+
+networks:
+  etl_network:
+    driver: bridge

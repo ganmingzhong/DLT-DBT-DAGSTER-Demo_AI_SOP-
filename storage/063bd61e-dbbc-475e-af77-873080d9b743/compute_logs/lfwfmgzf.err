@@ -1,0 +1,5 @@
+2026-11-26 14:48:49 +0800 - dagster - DEBUG - full_medallion_job - 063bd61e-dbbc-475e-af77-873080d9b743 - 10228 - LOGS_CAPTURED - Capturing logs for process (pid: 10228).
+2026-11-26 14:48:49 +0800 - dagster - DEBUG - full_medallion_job - 063bd61e-dbbc-475e-af77-873080d9b743 - 10228 - bronze__bronze_categories_not_empty - STEP_START - Started execution of step "bronze__bronze_categories_not_empty".
+2026-11-26 14:48:49 +0800 - dagster - DEBUG - full_medallion_job - 063bd61e-dbbc-475e-af77-873080d9b743 - 10228 - bronze__bronze_categories_not_empty - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-11-26 14:48:49 +0800 - dagster - DEBUG - full_medallion_job - 063bd61e-dbbc-475e-af77-873080d9b743 - 10228 - bronze__bronze_categories_not_empty - ASSET_CHECK_EVALUATION - Asset check 'not_empty' on 'bronze/bronze_categories' passed.
+2026-11-26 14:48:49 +0800 - dagster - DEBUG - full_medallion_job - 063bd61e-dbbc-475e-af77-873080d9b743 - 10228 - bronze__bronze_categories_not_empty - STEP_SUCCESS - Finished execution of step "bronze__bronze_categories_not_empty" in 244ms.

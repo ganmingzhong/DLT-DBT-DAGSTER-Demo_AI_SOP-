@@ -1,0 +1,8 @@
+# Block Gemini / Antigravity from reading local secrets and private keys
+.env
+.env.*
+!.env.example
+**/secrets.toml
+.dlt/secrets.toml
+*.pem
+*.key

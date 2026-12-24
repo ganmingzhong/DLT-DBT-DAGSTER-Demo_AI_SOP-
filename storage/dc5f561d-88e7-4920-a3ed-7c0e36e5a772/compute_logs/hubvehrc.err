@@ -1,0 +1,19 @@
+2026-11-27 10:46:35 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - LOGS_CAPTURED - Capturing logs for process (pid: 298734).
+2026-11-27 10:46:35 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - STEP_START - Started execution of step "dbt_dim_customers".
+2026-11-27 10:46:35 +0800 - dagster - INFO - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - dbt_dim_customers - A dbt subsetted execution is not being performed. Using the default dbt selection arguments `['--select', 'dim_customers']`.
+2026-11-27 10:46:40 +0800 - dagster - INFO - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - dbt_dim_customers - Copying `/opt/dagster/app/transformation/target/partial_parse.msgpack` to `/opt/dagster/app/transformation/target/dbt_dim_customers-dc5f561-17251f0/partial_parse.msgpack` to take advantage of partial parsing.
+2026-11-27 10:46:40 +0800 - dagster - INFO - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - dbt_dim_customers - Running dbt command: `dbt build --select dim_customers`.
+2026-11-27 10:46:47 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - dbt_dim_customers - Fetching row count for model.retail_medallion.dim_customers
+2026-11-27 10:46:48 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - STEP_OUTPUT - Yielded output "gold__dim_customers" of type "Nothing". (Type check passed).
+2026-11-27 10:46:48 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - ASSET_MATERIALIZATION - Materialized value gold dim_customers.
+Logging an `AssetObservation` instead of an `AssetCheckResult` for dbt test `relationships_fct_sales_customer_id__customer_id__ref_dim_customers_`.
+
+This test was not included in Dagster's asset check selection, and was likely executed due to dbt indirect selection.
+2026-11-27 10:46:48 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - STEP_OUTPUT - Yielded output "gold__dim_customers_unique_dim_customers_customer_id" of type "Any". (Type check passed).
+2026-11-27 10:46:48 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - ASSET_CHECK_EVALUATION - Asset check 'unique_dim_customers_customer_id' on 'gold/dim_customers' passed.
+2026-11-27 10:46:48 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - STEP_OUTPUT - Yielded output "gold__dim_customers_not_null_dim_customers_customer_id" of type "Any". (Type check passed).
+2026-11-27 10:46:48 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - ASSET_CHECK_EVALUATION - Asset check 'not_null_dim_customers_customer_id' on 'gold/dim_customers' passed.
+2026-11-27 10:46:48 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - ASSET_OBSERVATION - DagsterEventType.ASSET_OBSERVATION for step dbt_dim_customers
+2026-11-27 10:46:48 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - ASSET_OBSERVATION - DagsterEventType.ASSET_OBSERVATION for step dbt_dim_customers
+2026-11-27 10:46:49 +0800 - dagster - INFO - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - dbt_dim_customers - Finished dbt command: `dbt build --select dim_customers`.
+2026-11-27 10:46:49 +0800 - dagster - DEBUG - __ASSET_JOB - dc5f561d-88e7-4920-a3ed-7c0e36e5a772 - 298734 - dbt_dim_customers - STEP_SUCCESS - Finished execution of step "dbt_dim_customers" in 14.09s.

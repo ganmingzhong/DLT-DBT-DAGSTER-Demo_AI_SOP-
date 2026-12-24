@@ -1,0 +1,85 @@
+Running with dbt=1.12.7
+Registered adapter: postgres=1.11.0
+Found 8 models, 26 data tests, 4 sources, 480 macros
+
+Concurrency: 4 threads (target='dev')
+
+1 of 34 START sql table model silver.slv_suppliers ............................. [RUN]
+2 of 34 START test source_assert_matches_regex_bronze_bronze_categories_cat_id___0_9_  [RUN]
+3 of 34 START test source_assert_matches_regex_bronze_bronze_orders_order_date___0_9_4_0_9_2_0_9_2_  [RUN]
+4 of 34 START test source_assert_matches_regex_bronze_bronze_orders_order_id___0_9_  [RUN]
+3 of 34 WARN 2035 source_assert_matches_regex_bronze_bronze_orders_order_date___0_9_4_0_9_2_0_9_2_  [[33mWARN 2035[0m in 0.50s]
+2 of 34 PASS source_assert_matches_regex_bronze_bronze_categories_cat_id___0_9_  [[32mPASS[0m in 0.53s]
+5 of 34 START test source_assert_matches_regex_bronze_bronze_products_product_id___0_9_  [RUN]
+4 of 34 PASS source_assert_matches_regex_bronze_bronze_orders_order_id___0_9_ .. [[32mPASS[0m in 0.57s]
+6 of 34 START sql table model silver.slv_categories ............................ [RUN]
+7 of 34 START sql table model silver.slv_orders ................................ [RUN]
+1 of 34 OK created sql table model silver.slv_suppliers ........................ [[32mSELECT 29[0m in 0.87s]
+8 of 34 START sql table model gold.dim_suppliers ............................... [RUN]
+5 of 34 PASS source_assert_matches_regex_bronze_bronze_products_product_id___0_9_  [[32mPASS[0m in 0.41s]
+6 of 34 OK created sql table model silver.slv_categories ....................... [[32mSELECT 8[0m in 0.53s]
+9 of 34 START test not_null_slv_categories_category_id ......................... [RUN]
+10 of 34 START test not_null_slv_categories_category_name ...................... [RUN]
+7 of 34 OK created sql table model silver.slv_orders ........................... [[32mSELECT 2035[0m in 0.57s]
+11 of 34 START test unique_slv_categories_category_id .......................... [RUN]
+8 of 34 OK created sql table model gold.dim_suppliers .......................... [[32mSELECT 29[0m in 0.64s]
+12 of 34 START test not_null_slv_orders_customer_id ............................ [RUN]
+9 of 34 PASS not_null_slv_categories_category_id ............................... [[32mPASS[0m in 0.45s]
+10 of 34 PASS not_null_slv_categories_category_name ............................ [[32mPASS[0m in 0.45s]
+13 of 34 START test not_null_slv_orders_order_date ............................. [RUN]
+14 of 34 START test not_null_slv_orders_order_id ............................... [RUN]
+11 of 34 PASS unique_slv_categories_category_id ................................ [[32mPASS[0m in 0.42s]
+15 of 34 START test not_null_slv_orders_product_id ............................. [RUN]
+12 of 34 PASS not_null_slv_orders_customer_id .................................. [[32mPASS[0m in 0.33s]
+16 of 34 START sql table model silver.slv_products ............................. [RUN]
+13 of 34 PASS not_null_slv_orders_order_date ................................... [[32mPASS[0m in 0.29s]
+14 of 34 PASS not_null_slv_orders_order_id ..................................... [[32mPASS[0m in 0.31s]
+15 of 34 PASS not_null_slv_orders_product_id ................................... [[32mPASS[0m in 0.23s]
+17 of 34 START sql table model gold.dim_customers .............................. [RUN]
+18 of 34 START sql table model gold.fct_sales .................................. [RUN]
+16 of 34 OK created sql table model silver.slv_products ........................ [[32mSELECT 77[0m in 0.43s]
+19 of 34 START test not_null_slv_products_category_id .......................... [RUN]
+20 of 34 START test not_null_slv_products_product_id ........................... [RUN]
+17 of 34 OK created sql table model gold.dim_customers ......................... [[32mSELECT 85[0m in 0.53s]
+18 of 34 OK created sql table model gold.fct_sales ............................. [[32mSELECT 2035[0m in 0.53s]
+21 of 34 START test relationships_slv_orders_product_id__product_id__ref_slv_products_  [RUN]
+22 of 34 START test relationships_slv_products_category_id__category_id__ref_slv_categories_  [RUN]
+20 of 34 PASS not_null_slv_products_product_id ................................. [[32mPASS[0m in 0.36s]
+19 of 34 PASS not_null_slv_products_category_id ................................ [[32mPASS[0m in 0.37s]
+23 of 34 START test unique_slv_products_product_id ............................. [RUN]
+24 of 34 START test not_null_dim_customers_customer_id ......................... [RUN]
+22 of 34 PASS relationships_slv_products_category_id__category_id__ref_slv_categories_  [[32mPASS[0m in 0.35s]
+21 of 34 PASS relationships_slv_orders_product_id__product_id__ref_slv_products_  [[32mPASS[0m in 0.36s]
+25 of 34 START test unique_dim_customers_customer_id ........................... [RUN]
+26 of 34 START test not_null_fct_sales_customer_id ............................. [RUN]
+23 of 34 PASS unique_slv_products_product_id ................................... [[32mPASS[0m in 0.32s]
+24 of 34 PASS not_null_dim_customers_customer_id ............................... [[32mPASS[0m in 0.32s]
+27 of 34 START test not_null_fct_sales_order_id ................................ [RUN]
+28 of 34 START test not_null_fct_sales_product_id .............................. [RUN]
+25 of 34 PASS unique_dim_customers_customer_id ................................. [[32mPASS[0m in 0.40s]
+26 of 34 PASS not_null_fct_sales_customer_id ................................... [[32mPASS[0m in 0.40s]
+29 of 34 START test not_null_fct_sales_sales ................................... [RUN]
+30 of 34 START test relationships_fct_sales_customer_id__customer_id__ref_dim_customers_  [RUN]
+27 of 34 PASS not_null_fct_sales_order_id ...................................... [[32mPASS[0m in 0.43s]
+28 of 34 PASS not_null_fct_sales_product_id .................................... [[32mPASS[0m in 0.42s]
+31 of 34 START sql table model gold.dim_products ............................... [RUN]
+29 of 34 PASS not_null_fct_sales_sales ......................................... [[32mPASS[0m in 0.28s]
+30 of 34 PASS relationships_fct_sales_customer_id__customer_id__ref_dim_customers_  [[32mPASS[0m in 0.28s]
+31 of 34 OK created sql table model gold.dim_products .......................... [[32mSELECT 77[0m in 0.31s]
+32 of 34 START test not_null_dim_products_product_id ........................... [RUN]
+33 of 34 START test relationships_fct_sales_product_id__product_id__ref_dim_products_  [RUN]
+34 of 34 START test unique_dim_products_product_id ............................. [RUN]
+33 of 34 PASS relationships_fct_sales_product_id__product_id__ref_dim_products_  [[32mPASS[0m in 0.26s]
+34 of 34 PASS unique_dim_products_product_id ................................... [[32mPASS[0m in 0.29s]
+32 of 34 PASS not_null_dim_products_product_id ................................. [[32mPASS[0m in 0.31s]
+
+Finished running 8 table models, 26 data tests in 0 hours 0 minutes and 5.07 seconds (5.07s).
+
+[33mCompleted with 1 warning:[0m
+
+[[33mWARNING[0m]: in test source_assert_matches_regex_bronze_bronze_orders_order_date___0_9_4_0_9_2_0_9_2_ (models/bronze/sources.yml)
+[[33mWARNING[0m]: Got 2035 results, configured to warn if != 0
+
+  compiled code at target/silver_gold_transformation_asset-ebcab8a-be5ac6b/compiled/retail_medallion/models/bronze/sources.yml/source_assert_matches_regex_br_cf31ab2dc84d15b565017bc1c6e740b3.sql
+
+Done. PASS=33 WARN=1 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=34

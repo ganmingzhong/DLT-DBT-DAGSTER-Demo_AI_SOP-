@@ -1,0 +1,13 @@
+# ==============================================================================
+# File: ruff.toml
+# Purpose: Ruff linter configuration for Python ingestion, orchestration,
+#          and validation scripts.
+# Layer:   CI / Code Quality
+# ==============================================================================
+
+line-length = 100
+target-version = "py311"
+
+[lint]
+# Ignore EXE002 because Windows host bind mounts appear as executable (0777) in Linux Docker
+ignore = ["EXE002"]

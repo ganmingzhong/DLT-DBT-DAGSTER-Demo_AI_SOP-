@@ -1,0 +1,24 @@
+Running with dbt=1.12.7
+Registered adapter: postgres=1.11.0
+Found 8 models, 27 data tests, 4 sources, 480 macros
+
+Concurrency: 4 threads (target='dev')
+
+1 of 6 START sql table model silver.slv_orders ................................. [RUN]
+1 of 6 OK created sql table model silver.slv_orders ............................ [[32mSELECT 2035[0m in 0.41s]
+2 of 6 START test not_null_slv_orders_customer_id .............................. [RUN]
+4 of 6 START test not_null_slv_orders_order_id ................................. [RUN]
+3 of 6 START test not_null_slv_orders_order_date ............................... [RUN]
+5 of 6 START test not_null_slv_orders_product_id ............................... [RUN]
+5 of 6 PASS not_null_slv_orders_product_id ..................................... [[32mPASS[0m in 0.35s]
+2 of 6 PASS not_null_slv_orders_customer_id .................................... [[32mPASS[0m in 0.43s]
+6 of 6 START test relationships_slv_orders_product_id__product_id__ref_slv_products_  [RUN]
+4 of 6 PASS not_null_slv_orders_order_id ....................................... [[32mPASS[0m in 0.49s]
+3 of 6 PASS not_null_slv_orders_order_date ..................................... [[32mPASS[0m in 0.49s]
+6 of 6 PASS relationships_slv_orders_product_id__product_id__ref_slv_products_ . [[32mPASS[0m in 0.23s]
+
+Finished running 1 table model, 5 data tests in 0 hours 0 minutes and 1.62 seconds (1.62s).
+
+[32mCompleted successfully[0m
+
+Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6

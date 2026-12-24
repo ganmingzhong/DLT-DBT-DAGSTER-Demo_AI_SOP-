@@ -1,0 +1,132 @@
+2026-11-26 14:41:19 +0800 - dagster - DEBUG - full_medallion_job - b38d70c6-abdc-4a8d-80f4-9664f3268db4 - 1085 - LOGS_CAPTURED - Capturing logs for process (pid: 1085).
+2026-11-26 14:41:19 +0800 - dagster - DEBUG - full_medallion_job - b38d70c6-abdc-4a8d-80f4-9664f3268db4 - 1085 - bronze__bronze_categories - STEP_START - Started execution of step "bronze__bronze_categories".
+2026-11-26 14:41:20 +0800 - dagster - ERROR - full_medallion_job - b38d70c6-abdc-4a8d-80f4-9664f3268db4 - 1085 - bronze__bronze_categories - STEP_FAILURE - Execution of step "bronze__bronze_categories" failed.
+
+dagster._core.errors.DagsterExecutionStepExecutionError: Error occurred while executing op "bronze__bronze_categories"::
+
+dlt.pipeline.exceptions.PipelineStepFailed: Pipeline execution failed at `step=load` when processing package with `load_id=1795675279.9947124` with exception:
+
+<class 'dlt.common.destination.exceptions.SchemaUpdateTerminalError'>
+dlt cannot update tables ['_dlt_version', 'bronze_categories', '_dlt_loads', '_dlt_pipeline_state'] in the dataset of schema `file_source_bronze_categories`. Cause: duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(_dlt_version, 16386) already exists.
+. If you are running several pipelines that load to the same dataset at the same time, the cause above may indicate a conflict between them. In that case a retry is safe: dlt reads the destination again and applies only the missing changes. To retry the load, use the `retry_schema_update` helper. For more information, see https://dlthub.com/docs/running-in-production/running#retrying-only-the-schema-update-evolution
+
+Pending packages are left in the pipeline and will be re-tried on the next pipeline run. If you pass new data to extract to next run, it will be ignored. Run `dlt pipeline pipeline_bronze_categories info` for more information or `dlt pipeline pipeline_bronze_categories abort-packages` to abort pending packages.
+
+Note: If the pipeline working directory is on ephemeral storage (e.g. dltHub platform jobs, serverless functions, or CI runners without persistent volumes), pending packages are lost and not retried.
+
+Stack Trace:
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/utils.py", line 57, in op_execution_error_boundary
+    yield
+  File "/usr/local/lib/python3.11/site-packages/dagster/_utils/__init__.py", line 394, in iterate_with_context
+    next_output = next(iterator)
+                  ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/compute_generator.py", line 136, in _coerce_op_compute_fn_to_iterator
+    result = invoke_compute_fn(
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dagster/_core/execution/plan/compute_generator.py", line 116, in invoke_compute_fn
+    return fn(context, **args_to_pass) if context_arg_provided else fn(**args_to_pass)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/dagster/app/orchestration/assets/bronze_ingestion.py", line 69, in _bronze_file_asset
+    load_info = pipeline.run(source)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 237, in _wrap
+    step_info = f(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 285, in _wrap
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 830, in run
+    return self.load(destination, dataset_name, credentials=credentials)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 237, in _wrap
+    step_info = f(self, *args, **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 610, in load
+    return self._load(
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 176, in _wrap
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 285, in _wrap
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 694, in _load
+    raise PipelineStepFailed(self, "load", err_load_id, l_ex, step_info) from l_ex
+
+The above exception was caused by the following exception:
+dlt.common.destination.exceptions.SchemaUpdateTerminalError: dlt cannot update tables ['_dlt_version', 'bronze_categories', '_dlt_loads', '_dlt_pipeline_state'] in the dataset of schema `file_source_bronze_categories`. Cause: duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(_dlt_version, 16386) already exists.
+. If you are running several pipelines that load to the same dataset at the same time, the cause above may indicate a conflict between them. In that case a retry is safe: dlt reads the destination again and applies only the missing changes. To retry the load, use the `retry_schema_update` helper. For more information, see https://dlthub.com/docs/running-in-production/running#retrying-only-the-schema-update-evolution
+
+Stack Trace:
+  File "/usr/local/lib/python3.11/site-packages/dlt/pipeline/pipeline.py", line 684, in _load
+    runner.run_pool(load_step.config, load_step)
+  File "/usr/local/lib/python3.11/site-packages/dlt/common/runners/pool_runner.py", line 279, in run_pool
+    while _run_func():
+          ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/common/runners/pool_runner.py", line 272, in _run_func
+    run_metrics = run_f.run(cast(TExecutor, pool))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/load/load.py", line 905, in run
+    self.load_single_package(load_id, schema)
+  File "/usr/local/lib/python3.11/site-packages/dlt/load/load.py", line 759, in load_single_package
+    running_jobs = self.initialize_package(load_id, schema, new_jobs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/load/load.py", line 687, in initialize_package
+    applied_update, applied_dropped, applied_truncated = init_client(
+                                                         ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/load/utils.py", line 138, in init_client
+    applied_update, applied_dropped, applied_truncated = _init_dataset_and_update_schema(
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/load/utils.py", line 265, in _init_dataset_and_update_schema
+    with _raise_as_schema_update_error(job_client, update_tables, staging_info):
+  File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/usr/local/lib/python3.11/site-packages/dlt/load/utils.py", line 214, in _raise_as_schema_update_error
+    raise SchemaUpdateError.from_cause(
+
+The above exception was caused by the following exception:
+dlt.destinations.exceptions.DatabaseTerminalException: duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(_dlt_version, 16386) already exists.
+
+
+Stack Trace:
+  File "/usr/local/lib/python3.11/site-packages/dlt/load/utils.py", line 209, in _raise_as_schema_update_error
+    yield
+  File "/usr/local/lib/python3.11/site-packages/dlt/load/utils.py", line 266, in _init_dataset_and_update_schema
+    applied_update = job_client.update_stored_schema(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/destinations/job_client_impl.py", line 338, in update_stored_schema
+    applied_update = self._execute_schema_update_sql(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/destinations/job_client_impl.py", line 679, in _execute_schema_update_sql
+    self.sql_client.execute_many(sql_scripts)
+  File "/usr/local/lib/python3.11/site-packages/dlt/destinations/sql_client.py", line 218, in execute_many
+    ret.append(self.execute_sql(sql_fragment + ";", *args, **kwargs))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/destinations/impl/postgres/sql_client.py", line 91, in execute_sql
+    with self.execute_query(sql, *args, **kwargs) as curr:
+  File "/usr/local/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/destinations/sql_client.py", line 538, in _wrap_gen
+    raise db_ex.with_traceback(ex.__traceback__) from ex
+  File "/usr/local/lib/python3.11/site-packages/dlt/destinations/sql_client.py", line 532, in _wrap_gen
+    return (yield from f(self, *args, **kwargs))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/destinations/impl/postgres/sql_client.py", line 105, in execute_query
+    curr.execute(query, db_args)
+
+The above exception was caused by the following exception:
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(_dlt_version, 16386) already exists.
+
+
+Stack Trace:
+  File "/usr/local/lib/python3.11/site-packages/dlt/destinations/sql_client.py", line 532, in _wrap_gen
+    return (yield from f(self, *args, **kwargs))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/dlt/destinations/impl/postgres/sql_client.py", line 105, in execute_query
+    curr.execute(query, db_args)
+

@@ -1,0 +1,5 @@
+2026-11-26 16:50:06 +0800 - dagster - DEBUG - full_medallion_job - ebcab8a6-4043-4097-9023-943ed5af59ff - 189226 - LOGS_CAPTURED - Capturing logs for process (pid: 189226).
+2026-11-26 16:50:06 +0800 - dagster - DEBUG - full_medallion_job - ebcab8a6-4043-4097-9023-943ed5af59ff - 189226 - bronze__bronze_suppliers_not_empty - STEP_START - Started execution of step "bronze__bronze_suppliers_not_empty".
+2026-11-26 16:50:06 +0800 - dagster - DEBUG - full_medallion_job - ebcab8a6-4043-4097-9023-943ed5af59ff - 189226 - bronze__bronze_suppliers_not_empty - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+2026-11-26 16:50:06 +0800 - dagster - DEBUG - full_medallion_job - ebcab8a6-4043-4097-9023-943ed5af59ff - 189226 - bronze__bronze_suppliers_not_empty - ASSET_CHECK_EVALUATION - Asset check 'not_empty' on 'bronze/bronze_suppliers' passed.
+2026-11-26 16:50:06 +0800 - dagster - DEBUG - full_medallion_job - ebcab8a6-4043-4097-9023-943ed5af59ff - 189226 - bronze__bronze_suppliers_not_empty - STEP_SUCCESS - Finished execution of step "bronze__bronze_suppliers_not_empty" in 271ms.

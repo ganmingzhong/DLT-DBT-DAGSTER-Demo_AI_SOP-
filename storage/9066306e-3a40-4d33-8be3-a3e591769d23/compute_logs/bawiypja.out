@@ -1,0 +1,14 @@
+Running with dbt=1.12.7
+Registered adapter: postgres=1.11.0
+Found 8 models, 27 data tests, 4 sources, 480 macros
+
+Concurrency: 4 threads (target='dev')
+
+1 of 1 START sql table model silver.slv_suppliers .............................. [RUN]
+1 of 1 OK created sql table model silver.slv_suppliers ......................... [[32mSELECT 29[0m in 1.79s]
+
+Finished running 1 table model in 0 hours 0 minutes and 3.02 seconds (3.02s).
+
+[32mCompleted successfully[0m
+
+Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1

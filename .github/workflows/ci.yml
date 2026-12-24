@@ -1,0 +1,81 @@
+# ==============================================================================
+# File: .github/workflows/ci.yml
+# Purpose: Required CI quality gates on every Pull Request and push to `main`:
+#          1. Secret scanning (gitleaks)
+#          2. Python linting (ruff), dbt parse, and Dagster definitions check
+# Layer:   CI / Ops
+# ==============================================================================
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  secret-scan:
+    name: Secret Scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  lint-and-validate:
+    name: Lint, dbt Parse & Dagster Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Ruff linter
+        run: ruff check ingestion orchestration scripts
+
+      - name: Run SQLFluff linter
+        run: sqlfluff lint transformation/models
+
+      - name: Run dbt parse
+        working-directory: transformation
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: "5432"
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_placeholder_password
+          POSTGRES_WAREHOUSE_DB: warehouse
+          BRONZE_SCHEMA: bronze
+          SILVER_SCHEMA: silver
+          GOLD_SCHEMA: gold
+        run: dbt parse --profiles-dir .
+
+      - name: Validate Dagster definitions
+        env:
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: "5432"
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_placeholder_password
+          POSTGRES_WAREHOUSE_DB: warehouse
+          POSTGRES_DAGSTER_DB: dagster_meta
+          BRONZE_SCHEMA: bronze
+          SILVER_SCHEMA: silver
+          GOLD_SCHEMA: gold
+          INCOMING_DATA_DIR: /tmp/incoming
+        run: dagster definitions validate -f orchestration/definitions.py

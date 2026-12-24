@@ -1,0 +1,31 @@
+# ==============================================================================
+# File: scripts/baseline/retail_files.yml
+# Purpose: Clean pre-demo baseline snapshot of `ingestion/configs/retail_files.yml`
+#          used by `scripts/reset_demo.ps1` to remove live-added demo sources
+#          (such as `bronze_suppliers`) after a presentation.
+# Layer:   Ops / Presenter Utility
+# ==============================================================================
+
+domain: retail
+
+tables:
+  # --- Product Categories (from More Data.xlsx -> Categories tab) ---
+  - name: bronze_categories
+    file: More Data.xlsx
+    sheet_name: Categories
+    write_disposition: replace
+    description: Raw product category master from More Data.xlsx (Categories tab).
+
+  # --- Product Catalog (from More Data.xlsx -> Products tab) ---
+  - name: bronze_products
+    file: More Data.xlsx
+    sheet_name: Products
+    write_disposition: replace
+    description: Raw product catalog from More Data.xlsx (Products tab).
+
+  # --- Retail Orders (from Sales Data.xlsx -> Sales Data tab) ---
+  - name: bronze_orders
+    file: Sales Data.xlsx
+    sheet_name: Sales Data
+    write_disposition: replace
+    description: Raw order lines (including dirty '-' placeholders) from Sales Data.xlsx (Sales Data tab).

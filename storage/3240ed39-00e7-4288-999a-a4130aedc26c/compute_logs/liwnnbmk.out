@@ -1,0 +1,81 @@
+Running with dbt=1.12.7
+Registered adapter: postgres=1.11.0
+Found 6 models, 26 data tests, 3 sources, 480 macros
+
+Concurrency: 4 threads (target='dev')
+
+1 of 32 START test source_assert_matches_regex_bronze_bronze_categories_cat_id___0_9_  [RUN]
+2 of 32 START test source_assert_matches_regex_bronze_bronze_orders_order_date___0_9_4_0_9_2_0_9_2_  [RUN]
+3 of 32 START test source_assert_matches_regex_bronze_bronze_orders_order_id___0_9_  [RUN]
+4 of 32 START test source_assert_matches_regex_bronze_bronze_products_product_id___0_9_  [RUN]
+4 of 32 PASS source_assert_matches_regex_bronze_bronze_products_product_id___0_9_  [[32mPASS[0m in 0.39s]
+2 of 32 WARN 2035 source_assert_matches_regex_bronze_bronze_orders_order_date___0_9_4_0_9_2_0_9_2_  [[33mWARN 2035[0m in 0.45s]
+1 of 32 PASS source_assert_matches_regex_bronze_bronze_categories_cat_id___0_9_  [[32mPASS[0m in 0.47s]
+3 of 32 WARN 1 source_assert_matches_regex_bronze_bronze_orders_order_id___0_9_  [[33mWARN 1[0m in 0.47s]
+5 of 32 START sql table model silver.slv_categories ............................ [RUN]
+6 of 32 START sql table model silver.slv_orders ................................ [RUN]
+6 of 32 ERROR creating sql table model silver.slv_orders ....................... [[31mERROR[0m in 0.29s]
+7 of 32 SKIP test not_null_slv_orders_customer_id .............................. [[33mSKIP[0m]
+8 of 32 SKIP test not_null_slv_orders_order_date ............................... [[33mSKIP[0m]
+9 of 32 SKIP test not_null_slv_orders_order_id ................................. [[33mSKIP[0m]
+10 of 32 SKIP test not_null_slv_orders_product_id .............................. [[33mSKIP[0m]
+5 of 32 OK created sql table model silver.slv_categories ....................... [[32mSELECT 8[0m in 0.49s]
+11 of 32 SKIP relation gold.dim_customers ...................................... [[33mSKIP[0m]
+12 of 32 SKIP relation gold.fct_sales .......................................... [[33mSKIP[0m]
+13 of 32 START test not_null_slv_categories_category_id ........................ [RUN]
+14 of 32 START test not_null_slv_categories_category_name ...................... [RUN]
+15 of 32 START test unique_slv_categories_category_id .......................... [RUN]
+16 of 32 SKIP test not_null_dim_customers_customer_id .......................... [[33mSKIP[0m]
+17 of 32 SKIP test unique_dim_customers_customer_id ............................ [[33mSKIP[0m]
+18 of 32 SKIP test not_null_fct_sales_customer_id .............................. [[33mSKIP[0m]
+19 of 32 SKIP test not_null_fct_sales_order_id ................................. [[33mSKIP[0m]
+20 of 32 SKIP test not_null_fct_sales_product_id ............................... [[33mSKIP[0m]
+21 of 32 SKIP test not_null_fct_sales_sales .................................... [[33mSKIP[0m]
+13 of 32 PASS not_null_slv_categories_category_id .............................. [[32mPASS[0m in 0.39s]
+14 of 32 PASS not_null_slv_categories_category_name ............................ [[32mPASS[0m in 0.40s]
+22 of 32 SKIP test relationships_fct_sales_customer_id__customer_id__ref_dim_customers_  [[33mSKIP[0m]
+15 of 32 PASS unique_slv_categories_category_id ................................ [[32mPASS[0m in 0.35s]
+23 of 32 START sql table model silver.slv_products ............................. [RUN]
+23 of 32 OK created sql table model silver.slv_products ........................ [[32mSELECT 77[0m in 0.26s]
+24 of 32 START test not_null_slv_products_category_id .......................... [RUN]
+25 of 32 START test not_null_slv_products_product_id ........................... [RUN]
+26 of 32 SKIP test relationships_slv_orders_product_id__product_id__ref_slv_products_  [[33mSKIP[0m]
+27 of 32 START test relationships_slv_products_category_id__category_id__ref_slv_categories_  [RUN]
+28 of 32 START test unique_slv_products_product_id ............................. [RUN]
+25 of 32 PASS not_null_slv_products_product_id ................................. [[32mPASS[0m in 0.38s]
+24 of 32 PASS not_null_slv_products_category_id ................................ [[32mPASS[0m in 0.44s]
+27 of 32 PASS relationships_slv_products_category_id__category_id__ref_slv_categories_  [[32mPASS[0m in 0.43s]
+28 of 32 PASS unique_slv_products_product_id ................................... [[32mPASS[0m in 0.28s]
+29 of 32 START sql table model gold.dim_products ............................... [RUN]
+29 of 32 OK created sql table model gold.dim_products .......................... [[32mSELECT 77[0m in 0.44s]
+30 of 32 START test not_null_dim_products_product_id ........................... [RUN]
+31 of 32 SKIP test relationships_fct_sales_product_id__product_id__ref_dim_products_  [[33mSKIP[0m]
+32 of 32 START test unique_dim_products_product_id ............................. [RUN]
+32 of 32 PASS unique_dim_products_product_id ................................... [[32mPASS[0m in 0.22s]
+30 of 32 PASS not_null_dim_products_product_id ................................. [[32mPASS[0m in 0.25s]
+
+Finished running 6 table models, 26 data tests in 0 hours 0 minutes and 3.54 seconds (3.54s).
+
+[31mCompleted with 1 error, 0 partial successes, and 2 warnings:[0m
+
+[[31mERROR[0m]: in model slv_orders (models/silver/slv_orders.sql)
+  Database Error in model slv_orders (models/silver/slv_orders.sql)
+  function pg_catalog.btrim(timestamp with time zone) does not exist
+  LINE 34:         NULLIF(NULLIF(TRIM(order_date), '-'), '')::DATE AS o...
+                                 ^
+  HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+  compiled code at target/silver_gold_transformation_asset-3240ed3-c616b1d/run/retail_medallion/models/silver/slv_orders.sql
+
+  compiled code at target/silver_gold_transformation_asset-3240ed3-c616b1d/compiled/retail_medallion/models/silver/slv_orders.sql
+
+[[33mWARNING[0m]: in test source_assert_matches_regex_bronze_bronze_orders_order_date___0_9_4_0_9_2_0_9_2_ (models/bronze/sources.yml)
+[[33mWARNING[0m]: Got 2035 results, configured to warn if != 0
+
+  compiled code at target/silver_gold_transformation_asset-3240ed3-c616b1d/compiled/retail_medallion/models/bronze/sources.yml/source_assert_matches_regex_br_cf31ab2dc84d15b565017bc1c6e740b3.sql
+
+[[33mWARNING[0m]: in test source_assert_matches_regex_bronze_bronze_orders_order_id___0_9_ (models/bronze/sources.yml)
+[[33mWARNING[0m]: Got 1 result, configured to warn if != 0
+
+  compiled code at target/silver_gold_transformation_asset-3240ed3-c616b1d/compiled/retail_medallion/models/bronze/sources.yml/source_assert_matches_regex_br_4c7417cfbedeb5ed50cacadcf1dd619f.sql
+
+Done. PASS=14 WARN=2 ERROR=1 SKIP=15 NO-OP=0 REUSED=0 TOTAL=32

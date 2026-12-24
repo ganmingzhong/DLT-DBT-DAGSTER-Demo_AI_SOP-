@@ -1,0 +1,32 @@
+# ==============================================================================
+# File: transformation/dbt_project.yml
+# Purpose: Root dbt project configuration routing Medallion models to `silver`
+#          and `gold` schemas in PostgreSQL.
+# Layer:   Transformation (dbt-postgres)
+# ==============================================================================
+
+name: retail_medallion
+version: "1.0.0"
+config-version: 2
+
+profile: retail_medallion
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  retail_medallion:
+    # --- Silver Layer: Cleaned, Typed, Deduplicated Tables ---
+    silver:
+      +schema: silver
+      +materialized: table
+
+    # --- Gold Layer: Business Star Schema (Dims & Facts) ---
+    gold:
+      +schema: gold
+      +materialized: table
